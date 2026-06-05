@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator in javascript</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>Calculator app</h1>
+        <h2 id="display">0</h2>
+        <input type="number" id="fnum" placeholder="Enter First Number"><br><br>
+        <select name="operator" id="opr">Select operator:
+            <option value="add">Add (+)</option>
+            <option value="subtr">Subtract (-)</option>
+            <option value="multiply">Multiplication (*)</option>
+            <option value="division">Division (/)</option>
+            <option value="mods">modulus (%)</option>
+        </select><br><br>
+        <input type="number" id="snum" placeholder="Enter Second Number"><br><br>
+
+        <input type="button" value="Submit" onclick="Submitbtn()">
+    </div>
+
+    <script>
+        function Submitbtn() {
+            const display = document.getElementById("display");
+            const firstNumInput = document.getElementById("fnum").value;
+            const secondNumInput = document.getElementById("snum").value;
+            const operator = document.getElementById("opr").value;
+
+            // 2. Validate empty inputs
+            if (firstNumInput === "" || secondNumInput === "") {
+                display.textContent = "Please enter both numbers";
+                return;
+            }
+
+            // 3. Convert input strings into float numbers
+            const num1 = parseFloat(firstNumInput);
+            const num2 = parseFloat(secondNumInput);
+            let result = 0;
+
+            // 4. Safely handle mathematical logic via conditional control structures
+            switch (operator) {
+                case "add":
+                    result = num1 + num2;
+                    break;
+                case "subtr":
+                    result = num1 - num2;
+                    break;
+                case "multiply":
+                    result = num1 * num2;
+                    break;
+                case "division":
+                    if (num2 === 0) {
+                        display.textContent = "Cannot divide by zero";
+                        return;
+                    }
+                    result = num1 / num2;
+                    break;
+                case "mods":
+                    result = num1 % num2;
+                    break;
+                default:
+                    display.textContent = "Invalid Operator";
+                    return;
+            }
+
+            // 5. Render the arithmetic total back to the user
+            display.textContent = result;
+        }
+    </script>
+</body>
+
+</html>
